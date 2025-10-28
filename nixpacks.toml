@@ -1,0 +1,12 @@
+[phases.setup]
+nixPkgs = ["nodejs_20"]
+
+[phases.install]
+cmds = ["cd vue-app && npm ci"]
+
+[phases.build]
+cmds = ["cd vue-app && npm run build"]
+
+[start]
+cmd = "cd vue-app && npm run preview -- --host 0.0.0.0 --port $PORT"
+

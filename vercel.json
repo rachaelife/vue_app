@@ -1,0 +1,13 @@
+{
+  "buildCommand": "cd vue-app && npm install && npm run build",
+  "outputDirectory": "vue-app/dist",
+  "installCommand": "cd vue-app && npm install",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+

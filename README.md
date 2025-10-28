@@ -105,12 +105,79 @@ npm run preview
 - `npm run build` - Build for production
 - `npm run preview` - Preview production build
 
+## Deployment
+
+### Deploy to Vercel (Recommended)
+
+This project is configured for easy deployment on Vercel.
+
+#### Option 1: Deploy via Vercel Dashboard
+
+1. **Connect your repository to Vercel:**
+   - Go to [Vercel](https://vercel.com/)
+   - Click "New Project"
+   - Import your Git repository
+   - Vercel will automatically detect the configuration from `vercel.json`
+   - Click "Deploy"
+
+2. **Vercel will automatically:**
+   - Install dependencies from the `vue-app` directory
+   - Build the production bundle
+   - Deploy the static files from `vue-app/dist`
+   - Set up automatic deployments for future commits
+
+#### Option 2: Deploy via Vercel CLI
+
+```bash
+# Install Vercel CLI globally
+npm install -g vercel
+
+# Deploy from the project root
+vercel
+
+# For production deployment
+vercel --prod
+```
+
+3. **Custom Domain (Optional):**
+   - Go to your project settings in Vercel
+   - Navigate to the "Domains" tab
+   - Add your custom domain
+
+The deployment is configured via `vercel.json` which handles:
+- Build commands for the nested `vue-app` directory
+- Output directory configuration
+- SPA routing (redirects all routes to index.html)
+
+### Deploy to Railway
+
+This project is also configured for deployment on Railway.
+
+1. **Connect your repository to Railway:**
+   - Go to [Railway](https://railway.app/)
+   - Click "New Project"
+   - Select "Deploy from GitHub repo"
+   - Choose this repository
+
+2. **Railway will automatically:**
+   - Detect the Node.js application using the configuration files
+   - Install dependencies from the `vue-app` directory
+   - Build the production bundle
+   - Start the preview server
+
+The Railway deployment is configured via:
+- `railway.toml` - Railway-specific configuration
+- `nixpacks.toml` - Build and runtime configuration
+
 ## Configuration Files
 
-- `vite.config.ts` - Vite configuration
+- `vite.config.ts` - Vite configuration (includes preview server settings)
 - `tsconfig.json` - TypeScript configuration
 - `tsconfig.app.json` - TypeScript configuration for app
 - `tsconfig.node.json` - TypeScript configuration for Node.js
+- `vercel.json` - Vercel deployment configuration
+- `railway.toml` - Railway deployment configuration
+- `nixpacks.toml` - Nixpacks build configuration
 
 ## Contributing
 
